@@ -94,7 +94,14 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   writeAtomic(path.join(outDir, "embed-scroll.html"), `${scrollEmbedHtml}\n`);
   writeAtomic(path.join(outDir, "embed-2row.html"), `${twoRowEmbed.imageMapHtml}\n`);
 
-  const twoRowAutoHtml = `<a href="${baseUrl}/" target="_blank" rel="noopener" title="${config.title} 자세히 보기"><img src="${baseUrl}/widget-2row.png" width="${twoRowRendered.width}" height="${twoRowRendered.height}" alt="${config.title}" style="border:0;display:block"></a>`;
+  const scrollFullMap = generateEmbedHtml(
+    scrollRendered,
+    { ...config, maxEmbedHtmlBytes: 20000 },
+    `${baseUrl}/widget-scroll.png`,
+    "dg-year",
+  );
+  const twoRowAutoHtml = `<a href="${baseUrl}/" target="_blank" rel="noopener" title="${config.title} 전체 보기"><img src="${baseUrl}/widget-2row.png" width="${twoRowRendered.width}" height="${twoRowRendered.height}" alt="${config.title}" style="border:0;display:block"></a>`;
+  const twelveWeekAutoHtml = `<a href="${baseUrl}/" target="_blank" rel="noopener" title="${config.title} 전체 보기"><img src="${baseUrl}/widget.png" width="${rendered.width}" height="${rendered.height}" alt="${config.title}" style="border:0;display:block"></a>`;
 
   const previewHtml = `<!doctype html>
 <html lang="ko">
@@ -104,27 +111,25 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   <title>${config.title} — Daily Grass</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; background: #f6f4ef; color: #2f3430; padding: 32px; max-width: 720px; margin: 0 auto; }
-    .card { background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+    .card { background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 20px; margin-bottom: 20px; overflow-x: auto; }
     pre { background: #f3f1ec; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
   </style>
 </head>
 <body>
   <h1>🌱 ${config.title}</h1>
   <div class="card">
-    <h2>1. 1년(52주) 2단 가로형 (스크롤 없음 · 날짜별 툴팁/클릭)</h2>
-    ${twoRowEmbed.recommendedHtml}
+    <h2>1년(52주) 전체 기록 (날짜별 글 제목 툴팁 · 클릭 이동)</h2>
+    ${scrollFullMap.imageMapHtml}
     <p><small>마지막 갱신: ${store.lastSuccessAt ?? "N/A"} | 전체 활동일 ${aggregated.totalActiveDays}일 | 발행 ${aggregated.totalPublishedPosts}건</small></p>
   </div>
   <div class="card">
-    <h2>2. 최근 12주 기본형 (170px · 날짜별 툴팁/클릭)</h2>
-    ${embed.recommendedHtml}
-  </div>
-  <div class="card">
     <h2>네이버 블로그 위젯 퍼가기 코드 (완전 자동 추천)</h2>
-    <h3>A. 1년 2단 가로형 (한 번 등록 후 매일 자동 갱신)</h3>
+    <h3>A. 최근 12주 기본형 (170px · 클릭 시 이 페이지로 이동)</h3>
+    ${twelveWeekAutoHtml}
+    <pre>${twelveWeekAutoHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+    <h3>B. 1년 2단 가로형 (170px · 클릭 시 이 페이지로 이동)</h3>
+    ${twoRowAutoHtml}
     <pre>${twoRowAutoHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-    <h3>B. 최근 12주 기본형 (한 번 등록 후 매일 자동 갱신)</h3>
-    <pre>${embed.fallbackHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
   </div>
 </body>
 </html>
