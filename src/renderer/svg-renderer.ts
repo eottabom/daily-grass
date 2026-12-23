@@ -28,24 +28,30 @@ export function renderWidgetSvg(
   data: AggregatedData,
   config: WidgetConfig,
   earliestVerifiedDate: string | null = null,
+  options?: { weeks?: number; width?: number },
 ): RenderResult {
-  const width = config.outputWidth || 170;
-  const weeks = config.period.weeks ?? 12;
+  const weeks = options?.weeks ?? config.period.weeks ?? 12;
   const padX = 10;
   const padTop = 12;
   const padBottom = 10;
+  const gap = 2;
 
-  // Calculate 12-week grid ending on the Saturday of referenceDate's week
+  // For wide scrollable widgets (e.g. 52 weeks), compute width from fixed readable cellSize (10px)
+  const cellSize =
+    options?.width != null
+      ? Math.floor((options.width - padX * 2 - gap * (weeks - 1)) / weeks)
+      : weeks > 16
+        ? 10
+        : Math.floor(((config.outputWidth || 170) - padX * 2 - gap * (weeks - 1)) / weeks);
+  const gridWidth = weeks * cellSize + (weeks - 1) * gap;
+  const width = options?.width ?? Math.max(config.outputWidth || 170, gridWidth + padX * 2);
+  const innerWidth = width - padX * 2;
+  const gridOffsetX = Math.floor((width - gridWidth) / 2);
+
+  // Calculate grid ending on the Saturday of referenceDate's week
   const refDow = getDayOfWeekUtc(data.referenceDate);
   const gridEnd = addDaysUtc(data.referenceDate, 6 - refDow);
   const gridStart = addDaysUtc(gridEnd, -(weeks * 7 - 1));
-
-  // Layout metrics for 170px width
-  const innerWidth = width - padX * 2;
-  const gap = 2;
-  const cellSize = Math.floor((innerWidth - gap * (weeks - 1)) / weeks);
-  const gridWidth = weeks * cellSize + (weeks - 1) * gap;
-  const gridOffsetX = Math.floor((width - gridWidth) / 2);
 
   const titleY = padTop + 11;
   const subtitleY = titleY + 13;

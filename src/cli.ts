@@ -57,10 +57,25 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   const pngBuffer = renderSvgToPng(rendered.svg, rendered.width, config.renderScale || 2);
   const embed = generateEmbedHtml(rendered, config);
 
+  // 52-week horizontal scrollable widget
+  const scrollRendered = renderWidgetSvg(aggregated, config, store.earliestVerifiedDate, {
+    weeks: 52,
+  });
+  const scrollPngBuffer = renderSvgToPng(
+    scrollRendered.svg,
+    scrollRendered.width,
+    config.renderScale || 2,
+  );
+  const baseUrl = config.pagesBaseUrl.replace(/\/+$/, "");
+  const scrollEmbedHtml = `<div style="width:${config.outputWidth}px;overflow-x:auto;-webkit-overflow-scrolling:touch"><a href="${config.blogUrl}" target="_blank" rel="noopener"><img src="${baseUrl}/widget-scroll.png" width="${scrollRendered.width}" height="${scrollRendered.height}" alt="${config.title} 1년 가로 잔디 위젯" style="border:0;display:block;max-width:none"></a></div>`;
+
   writeAtomic(path.join(outDir, "widget.svg"), rendered.svg);
   writeAtomic(path.join(outDir, "widget.png"), pngBuffer);
+  writeAtomic(path.join(outDir, "widget-scroll.svg"), scrollRendered.svg);
+  writeAtomic(path.join(outDir, "widget-scroll.png"), scrollPngBuffer);
   writeAtomic(path.join(outDir, "embed.html"), `${embed.imageMapHtml}\n`);
   writeAtomic(path.join(outDir, "embed-fallback.html"), `${embed.fallbackHtml}\n`);
+  writeAtomic(path.join(outDir, "embed-scroll.html"), `${scrollEmbedHtml}\n`);
 
   const previewHtml = `<!doctype html>
 <html lang="ko">
@@ -69,23 +84,31 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>${config.title} — Daily Grass</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; background: #f6f4ef; color: #2f3430; padding: 32px; max-width: 680px; margin: 0 auto; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; background: #f6f4ef; color: #2f3430; padding: 32px; max-width: 720px; margin: 0 auto; }
     .card { background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    pre { background: #f3f1ec; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; }
+    pre { background: #f3f1ec; padding: 12px; border-radius: 8px; overflow-x: auto; font-size: 12px; white-space: pre-wrap; word-break: break-all; }
   </style>
 </head>
 <body>
   <h1>🌱 ${config.title}</h1>
   <div class="card">
-    <h2>위젯 미리보기 (170px)</h2>
+    <h2>1. 기본 위젯 미리보기 (최근 12주 · 170px)</h2>
     ${embed.recommendedHtml}
     <p><small>마지막 갱신: ${store.lastSuccessAt ?? "N/A"} · 전체 활동일 ${aggregated.totalActiveDays}일 · 발행 ${aggregated.totalPublishedPosts}건</small></p>
   </div>
   <div class="card">
-    <h2>네이버 블로그 위젯 퍼가기 코드 (이미지 맵 · ${embed.imageMapBytes} bytes)</h2>
-    <pre>${embed.imageMapHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-    <h3>단일 링크 폴백 코드</h3>
+    <h2>2. 1년(52주) 가로 스크롤 위젯 미리보기 (170px 뷰포트)</h2>
+    ${scrollEmbedHtml}
+    <p><small>좌우로 스크롤해 지난 월 기록을 볼 수 있습니다. (전체 폭 ${scrollRendered.width}px)</small></p>
+  </div>
+  <div class="card">
+    <h2>네이버 블로그 위젯 퍼가기 코드</h2>
+    <h3>A. 1년 가로 스크롤 코드</h3>
+    <pre>${scrollEmbedHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+    <h3>B. 최근 12주 단일 링크 코드</h3>
     <pre>${embed.fallbackHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+    <h3>C. 최근 12주 이미지 맵 코드 (${embed.imageMapBytes} bytes)</h3>
+    <pre>${embed.imageMapHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
   </div>
 </body>
 </html>
@@ -93,7 +116,7 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   writeAtomic(path.join(outDir, "index.html"), previewHtml);
 
   console.log(
-    `[render] Generated widget.png (${pngBuffer.length} bytes), widget.svg, embed.html (${embed.imageMapBytes} bytes, linked=${embed.linkedCellCount}) in ${outDir}`,
+    `[render] Generated widget.png (${pngBuffer.length}B), widget-scroll.png (${scrollPngBuffer.length}B, ${scrollRendered.width}px), embed-scroll.html in ${outDir}`,
   );
 }
 
