@@ -11,7 +11,7 @@ import {
 import { aggregateRecords } from "./aggregator/aggregate.js";
 import { renderTwoRowYearSvg, renderWidgetSvg } from "./renderer/svg-renderer.js";
 import { renderSvgToPng } from "./renderer/png-renderer.js";
-import { generateEmbedHtml } from "./renderer/embed-html.js";
+import { generateAutoSlotRedirects, generateEmbedHtml } from "./renderer/embed-html.js";
 
 function writeAtomic(filePath: string, content: string | Buffer): void {
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -82,6 +82,13 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
     `${baseUrl}/widget-2row.png`,
     "dg2",
   );
+
+  // Fixed-slot auto-redirect HTML (1-time Naver widget paste, targets update automatically)
+  const autoSlots = generateAutoSlotRedirects(rendered, config);
+  for (const sf of autoSlots.slotFiles) {
+    writeAtomic(path.join(outDir, sf.filename), sf.html);
+  }
+  writeAtomic(path.join(outDir, "embed-auto.html"), `${autoSlots.embedHtml}\n`);
 
   writeAtomic(path.join(outDir, "widget.svg"), rendered.svg);
   writeAtomic(path.join(outDir, "widget.png"), pngBuffer);

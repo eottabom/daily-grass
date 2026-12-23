@@ -76,3 +76,81 @@ export function generateEmbedHtml(
     linkedCellCount: areas.length,
   };
 }
+
+export interface SlotRedirectOutput {
+  embedHtml: string;
+  embedBytes: number;
+  slotFiles: Array<{ filename: string; html: string; targetUrl: string }>;
+}
+
+/**
+ * Generates permanent fixed-slot <map><area> HTML (<= maxEmbedHtmlBytes) pointing to
+ * static redirect pages (`d/0.html` .. `d/N.html`) that auto-update on every build.
+ */
+export function generateAutoSlotRedirects(
+  render: RenderResult,
+  config: WidgetConfig,
+  imageUrl?: string,
+  mapName = "dga",
+): SlotRedirectOutput {
+  const baseUrl = config.pagesBaseUrl.replace(/\/+$/, "");
+  const imgSrc = imageUrl ?? `${baseUrl}/widget.png`;
+  const alt = escapeAttr(config.title);
+  const weeks = config.period.weeks ?? 12;
+  const padX = 10;
+  const gap = 2;
+  const cellSize = Math.floor(((config.outputWidth || 170) - padX * 2 - gap * (weeks - 1)) / weeks);
+  const gridWidth = weeks * cellSize + (weeks - 1) * gap;
+  const gridOffsetX = Math.floor(((config.outputWidth || 170) - gridWidth) / 2);
+  const gridTopY = 55;
+
+  // Map rendered cell (x,y) -> validated link
+  const linkByCoord = new Map<string, string>();
+  for (const c of render.cells) {
+    if (isAllowedHttpsLink(c.link, config.allowedLinkHosts)) {
+      linkByCoord.set(`${Math.round(c.x)},${Math.round(c.y)}`, c.link!);
+    }
+  }
+
+  const prefix =
+    `<img src="${escapeAttr(imgSrc)}" width="${render.width}" height="${render.height}" usemap="#${mapName}" alt="${alt}" style="border:0;display:block">` +
+    `<map name="${mapName}">`;
+  const suffix = `</map>`;
+  let currentBytes = Buffer.byteLength(prefix + suffix, "utf-8");
+
+  const areas: string[] = [];
+  const slotFiles: Array<{ filename: string; html: string; targetUrl: string }> = [];
+
+  // Iterate fixed grid slots from rightmost column backwards (most recent weeks first)
+  let slotIdx = 0;
+  outer: for (let w = weeks - 1; w >= 0; w--) {
+    for (let d = 6; d >= 0; d--) {
+      const x1 = gridOffsetX + w * (cellSize + gap);
+      const y1 = gridTopY + d * (cellSize + gap);
+      const x2 = x1 + cellSize;
+      const y2 = y1 + cellSize;
+      const slotUrl = `${baseUrl}/d/${slotIdx}.html`;
+      const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(slotUrl)}" target="_blank">`;
+      const areaBytes = Buffer.byteLength(areaTag, "utf-8");
+      if (currentBytes + areaBytes > config.maxEmbedHtmlBytes) {
+        break outer;
+      }
+
+      const targetUrl = linkByCoord.get(`${x1},${y1}`) ?? config.blogUrl;
+      const safeTarget = escapeAttr(targetUrl);
+      const redirectHtml = `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${safeTarget}"><script>location.replace(${JSON.stringify(targetUrl)})</script>`;
+
+      areas.push(areaTag);
+      slotFiles.push({ filename: `d/${slotIdx}.html`, html: redirectHtml, targetUrl });
+      currentBytes += areaBytes;
+      slotIdx++;
+    }
+  }
+
+  const embedHtml = `${prefix}${areas.join("")}${suffix}`;
+  return {
+    embedHtml,
+    embedBytes: Buffer.byteLength(embedHtml, "utf-8"),
+    slotFiles,
+  };
+}
