@@ -131,7 +131,7 @@ export function generateAutoSlotRedirects(
       const x2 = x1 + cellSize;
       const y2 = y1 + cellSize;
       const slotUrl = `${baseUrl}/d/${slotIdx}`;
-      const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(slotUrl)}">`;
+      const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(slotUrl)}" target="_blank">`;
       const areaBytes = Buffer.byteLength(areaTag, "utf-8");
       if (currentBytes + areaBytes > config.maxEmbedHtmlBytes) {
         break outer;
