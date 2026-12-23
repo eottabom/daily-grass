@@ -94,6 +94,8 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   writeAtomic(path.join(outDir, "embed-scroll.html"), `${scrollEmbedHtml}\n`);
   writeAtomic(path.join(outDir, "embed-2row.html"), `${twoRowEmbed.imageMapHtml}\n`);
 
+  const twoRowAutoHtml = `<a href="${baseUrl}/" target="_blank" rel="noopener" title="${config.title} 자세히 보기"><img src="${baseUrl}/widget-2row.png" width="${twoRowRendered.width}" height="${twoRowRendered.height}" alt="${config.title}" style="border:0;display:block"></a>`;
+
   const previewHtml = `<!doctype html>
 <html lang="ko">
 <head>
@@ -109,23 +111,20 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
 <body>
   <h1>🌱 ${config.title}</h1>
   <div class="card">
-    <h2>1. 기본 위젯 미리보기 (최근 12주 · 170px)</h2>
+    <h2>1. 1년(52주) 2단 가로형 (스크롤 없음 · 날짜별 툴팁/클릭)</h2>
+    ${twoRowEmbed.recommendedHtml}
+    <p><small>마지막 갱신: ${store.lastSuccessAt ?? "N/A"} | 전체 활동일 ${aggregated.totalActiveDays}일 | 발행 ${aggregated.totalPublishedPosts}건</small></p>
+  </div>
+  <div class="card">
+    <h2>2. 최근 12주 기본형 (170px · 날짜별 툴팁/클릭)</h2>
     ${embed.recommendedHtml}
-    <p><small>마지막 갱신: ${store.lastSuccessAt ?? "N/A"} · 전체 활동일 ${aggregated.totalActiveDays}일 · 발행 ${aggregated.totalPublishedPosts}건</small></p>
   </div>
   <div class="card">
-    <h2>2. 1년(52주) 가로 스크롤 위젯 미리보기 (170px 뷰포트)</h2>
-    ${scrollEmbedHtml}
-    <p><small>좌우로 스크롤해 지난 월 기록을 볼 수 있습니다. (전체 폭 ${scrollRendered.width}px)</small></p>
-  </div>
-  <div class="card">
-    <h2>네이버 블로그 위젯 퍼가기 코드</h2>
-    <h3>A. 1년 가로 스크롤 코드</h3>
-    <pre>${scrollEmbedHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-    <h3>B. 최근 12주 단일 링크 코드</h3>
+    <h2>네이버 블로그 위젯 퍼가기 코드 (완전 자동 추천)</h2>
+    <h3>A. 1년 2단 가로형 (한 번 등록 후 매일 자동 갱신)</h3>
+    <pre>${twoRowAutoHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
+    <h3>B. 최근 12주 기본형 (한 번 등록 후 매일 자동 갱신)</h3>
     <pre>${embed.fallbackHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
-    <h3>C. 최근 12주 이미지 맵 코드 (${embed.imageMapBytes} bytes)</h3>
-    <pre>${embed.imageMapHtml.replace(/</g, "&lt;").replace(/>/g, "&gt;")}</pre>
   </div>
 </body>
 </html>
