@@ -87,7 +87,7 @@ export function renderWidgetSvg(
     `<text x="${width - padX}" y="${titleY}" text-anchor="end" font-family="${fontStack}" font-size="10" font-weight="600" fill="${config.palette.textSecondary}">활동 ${data.totalActiveDays}일</text>`,
   );
   svgParts.push(
-    `<text x="${padX}" y="${subtitleY}" font-family="${fontStack}" font-size="9.5" fill="${config.palette.textSecondary}">최근 ${weeks}주 | ${data.referenceDate}</text>`,
+    `<text x="${padX}" y="${subtitleY}" font-family="${fontStack}" font-size="10.5" font-weight="500" fill="#4F544E">최근 ${weeks}주 | ${data.referenceDate}</text>`,
   );
 
   // Month labels
@@ -166,7 +166,7 @@ export function renderWidgetSvg(
 
   // Footer note
   svgParts.push(
-    `<text x="${padX}" y="${footerY}" font-family="${fontStack}" font-size="9" fill="${config.palette.textSecondary}">발행 ${data.totalPublishedPosts}건 | 점선 미확인/예정</text>`,
+    `<text x="${padX}" y="${footerY}" font-family="${fontStack}" font-size="10.5" font-weight="500" fill="#4F544E">발행 ${data.totalPublishedPosts}건 | 점선 미확인</text>`,
   );
 
   svgParts.push("</svg>");
