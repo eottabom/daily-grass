@@ -115,7 +115,8 @@ export function generateAutoSlotRedirects(
   const prefix =
     `<img src="${escapeAttr(imgSrc)}" width="${render.width}" height="${render.height}" usemap="#${mapName}" alt="${alt}" style="border:0;display:block">` +
     `<map name="${mapName}">`;
-  const suffix = `</map>`;
+  const defaultArea = `<area shape="default" href="${escapeAttr(`${baseUrl}/`)}" target="_blank">`;
+  const suffix = `${defaultArea}</map>`;
   let currentBytes = Buffer.byteLength(prefix + suffix, "utf-8");
 
   const areas: string[] = [];
@@ -136,7 +137,7 @@ export function generateAutoSlotRedirects(
         break outer;
       }
 
-      const targetUrl = linkByCoord.get(`${x1},${y1}`) ?? config.blogUrl;
+      const targetUrl = linkByCoord.get(`${x1},${y1}`) ?? `${baseUrl}/`;
       const safeTarget = escapeAttr(targetUrl);
       const redirectHtml = `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${safeTarget}"><script>location.replace(${JSON.stringify(targetUrl)})</script>`;
 
