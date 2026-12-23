@@ -103,12 +103,17 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   const twoRowAutoHtml = `<a href="${baseUrl}/" target="_blank" rel="noopener" title="${config.title} 전체 보기"><img src="${baseUrl}/widget-2row.png" width="${twoRowRendered.width}" height="${twoRowRendered.height}" alt="${config.title}" style="border:0;display:block"></a>`;
   const twelveWeekAutoHtml = `<a href="${baseUrl}/" target="_blank" rel="noopener" title="${config.title} 전체 보기"><img src="${baseUrl}/widget.png" width="${rendered.width}" height="${rendered.height}" alt="${config.title}" style="border:0;display:block"></a>`;
 
+  const adsenseId = (process.env.ADSENSE_CLIENT_ID ?? "").trim();
+  const adsenseTag = /^ca-pub-\d+$/.test(adsenseId)
+    ? `\n  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}" crossorigin="anonymous"></script>`
+    : "";
+
   const previewHtml = `<!doctype html>
 <html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>${config.title} — Daily Grass</title>
+  <title>${config.title} — Daily Grass</title>${adsenseTag}
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif; background: #f6f4ef; color: #2f3430; padding: 32px; max-width: 720px; margin: 0 auto; }
     .card { background: #fff; border: 1px solid #e5e0d8; border-radius: 12px; padding: 20px; margin-bottom: 20px; overflow-x: auto; }
