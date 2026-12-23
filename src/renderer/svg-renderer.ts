@@ -283,7 +283,7 @@ export function renderTwoRowYearSvg(
             height: cellSize,
             activityId: summary.primaryActivityId,
             link: summary.primaryLink,
-            label: `${date} ${actLabel}`,
+            label: summary.primaryTitle ? `${date} ${summary.primaryTitle}` : `${date} ${actLabel}`,
           });
         } else if (isFuture || isUnknown) {
           svgParts.push(
