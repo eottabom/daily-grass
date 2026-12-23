@@ -56,14 +56,10 @@
 ### 5. 네이버 블로그에 위젯 등록하기
 네이버 블로그 **관리 > 꾸미기 설정 > 레이아웃 및 위젯 설정 > 위젯 직접등록**에서 원하는 위젯 코드를 복사해 붙여넣어 주세요.
 
-- **날짜별 클릭 이동 + 마우스 툴팁 지원** (추천): `docs/embed.html`(최근 12주) 또는 `docs/embed-2row.html`(1년 2단 가로형) 파일의 코드를 그대로 복사해 넣으면 됩니다. 잔디 칸에 마우스를 올리면 `12/15 여행`처럼 툴팁이 뜨고, 클릭하면 해당 날짜의 블로그 글로 바로 이동합니다. 네이버 2,000바이트 제한에 맞춰 최근 날짜부터 자동으로 채워집니다.
-- **단순 이미지 링크 (1년 2단 가로형)**:
+- **완전 자동 네모칸 클릭 이동** (추천): `docs/embed-auto.html` 파일의 코드를 딱 한 번만 복사해 붙여넣으면 됩니다. 최근 날짜 칸들이 고정 슬롯(`d/0.html` 등)으로 연결되어 있어서, 매일 새 글이 올라와도 위젯 코드를 다시 수정할 필요 없이 해당 날짜 글로 자동 이동합니다.
+- **단순 이미지 링크 (대시보드 연결)**: 위젯 전체를 클릭했을 때 GitHub Pages의 1년 전체 잔디 페이지로 이동하게 하려면 아래 코드를 사용해 주세요. (`본인GitHub아이디`만 본인 아이디로 교체)
 ```html
-<a href="https://blog.naver.com/본인ID" target="_blank" rel="noopener"><img src="https://본인GitHub아이디.github.io/daily-grass/widget-2row.png" width="170" height="221" alt="일상 수집 기록 1년 2단 잔디 위젯" style="border:0;display:block"></a>
-```
-- **단순 이미지 링크 (최근 12주 기본형)**:
-```html
-<a href="https://blog.naver.com/본인ID" target="_blank" rel="noopener"><img src="https://본인GitHub아이디.github.io/daily-grass/widget.png" width="170" height="205" alt="일상 수집 기록 잔디 위젯" style="border:0;display:block"></a>
+<a href="https://본인GitHub아이디.github.io/daily-grass/" target="_blank" rel="noopener" title="일상 수집 기록 전체 보기"><img src="https://본인GitHub아이디.github.io/daily-grass/widget.png" width="170" height="201" alt="일상 수집 기록" style="border:0;display:block"></a>
 ```
 
 ---
@@ -71,7 +67,8 @@
 ## 알아두면 좋은 점
 
 - **과거 기록 수동 보정**: RSS에 없는 예전 기록을 채우거나 잘못 들어간 날짜를 빼고 싶을 때는 `config/overrides.example.json`을 참고해 `config/overrides.json`을 만들면 됩니다.
-- **개인정보 보호**: `data/records.json`에는 글 링크, 발행일, 추출된 활동 날짜만 남깁니다. 글 제목, 본문, 사진, 숙소, 동행자 정보는 저장하지 않으며 아직 다녀오지 않은 미래 날짜도 자동으로 제외합니다.
+- **선택적 애드센스 연동**: GitHub Pages 대시보드에 본인 구글 애드센스를 붙이고 싶다면 저장소 **Settings > Secrets and variables > Actions > Variables**에 `ADSENSE_CLIENT_ID`(`ca-pub-...`)를 추가하면 됩니다. 변수가 비어 있으면 광고 스크립트 없이 깔끔하게 생성됩니다.
+- **개인정보 보호**: `data/records.json`에는 글 링크, 공개 제목, 발행일, 추출된 활동 날짜만 남깁니다. 글 본문, 사진, 숙소, 동행자 정보는 저장하지 않으며 아직 다녀오지 않은 미래 날짜도 자동으로 제외합니다.
 
 ---
 
