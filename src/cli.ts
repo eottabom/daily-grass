@@ -9,7 +9,7 @@ import {
   saveRecordsStoreAtomic,
 } from "./store/records-store.js";
 import { aggregateRecords } from "./aggregator/aggregate.js";
-import { renderWidgetSvg } from "./renderer/svg-renderer.js";
+import { renderTwoRowYearSvg, renderWidgetSvg } from "./renderer/svg-renderer.js";
 import { renderSvgToPng } from "./renderer/png-renderer.js";
 import { generateEmbedHtml } from "./renderer/embed-html.js";
 
@@ -69,13 +69,25 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   const baseUrl = config.pagesBaseUrl.replace(/\/+$/, "");
   const scrollEmbedHtml = `<div style="width:${config.outputWidth}px;overflow-x:auto;-webkit-overflow-scrolling:touch"><a href="${config.blogUrl}" target="_blank" rel="noopener"><img src="${baseUrl}/widget-scroll.png" width="${scrollRendered.width}" height="${scrollRendered.height}" alt="${config.title} 1년 가로 잔디 위젯" style="border:0;display:block;max-width:none"></a></div>`;
 
+  // 2-row full-year (52w = 26w + 26w) compact 170px widget without scrollbars
+  const twoRowRendered = renderTwoRowYearSvg(aggregated, config, store.earliestVerifiedDate);
+  const twoRowPngBuffer = renderSvgToPng(
+    twoRowRendered.svg,
+    twoRowRendered.width,
+    config.renderScale || 2,
+  );
+  const twoRowEmbedHtml = `<a href="${config.blogUrl}" target="_blank" rel="noopener"><img src="${baseUrl}/widget-2row.png" width="${twoRowRendered.width}" height="${twoRowRendered.height}" alt="${config.title} 1년 2단 잔디 위젯" style="border:0;display:block"></a>`;
+
   writeAtomic(path.join(outDir, "widget.svg"), rendered.svg);
   writeAtomic(path.join(outDir, "widget.png"), pngBuffer);
   writeAtomic(path.join(outDir, "widget-scroll.svg"), scrollRendered.svg);
   writeAtomic(path.join(outDir, "widget-scroll.png"), scrollPngBuffer);
+  writeAtomic(path.join(outDir, "widget-2row.svg"), twoRowRendered.svg);
+  writeAtomic(path.join(outDir, "widget-2row.png"), twoRowPngBuffer);
   writeAtomic(path.join(outDir, "embed.html"), `${embed.imageMapHtml}\n`);
   writeAtomic(path.join(outDir, "embed-fallback.html"), `${embed.fallbackHtml}\n`);
   writeAtomic(path.join(outDir, "embed-scroll.html"), `${scrollEmbedHtml}\n`);
+  writeAtomic(path.join(outDir, "embed-2row.html"), `${twoRowEmbedHtml}\n`);
 
   const previewHtml = `<!doctype html>
 <html lang="ko">
