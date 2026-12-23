@@ -1,0 +1,23 @@
+{
+  "name": "daily-grass",
+  "version": "0.1.0",
+  "description": "네이버 블로그 카테고리별 일상 활동 잔디 위젯 정적 생성기",
+  "type": "module",
+  "scripts": {
+    "build": "tsx src/cli.ts build",
+    "fetch": "tsx src/cli.ts fetch",
+    "render": "tsx src/cli.ts render",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "fast-xml-parser": "^4.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

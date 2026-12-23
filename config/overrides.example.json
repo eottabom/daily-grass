@@ -1,0 +1,17 @@
+{
+  "description": "선택적 수동 보정 파일 예제 (RSS 범위 밖 과거 기록 추가 또는 오탐 제외용)",
+  "add": [
+    {
+      "activityId": "travel",
+      "dates": ["2026-04-30"],
+      "link": "https://blog.naver.com/nullnull-day/224000000000"
+    }
+  ],
+  "exclude": [
+    {
+      "guid": "https://blog.naver.com/nullnull-day/224000000001",
+      "activityId": "food",
+      "dates": ["2026-12-01"]
+    }
+  ]
+}

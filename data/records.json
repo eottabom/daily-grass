@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "blogId": "nullnull-day",
+  "lastSuccessAt": "2026-12-23T22:37:57.417Z",
+  "earliestVerifiedDate": "2026-04-30",
+  "records": {
+    "https://blog.naver.com/nullnull-day/224523570689": {
+      "guid": "https://blog.naver.com/nullnull-day/224523570689",
+      "link": "https://blog.naver.com/nullnull-day/224523570689",
+      "publishedDate": "2026-12-20",
+      "publishedAtIso": "2026-12-19T23:57:24.000Z",
+      "activities": {
+        "food": [
+          "2026-12-19"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224523515468": {
+      "guid": "https://blog.naver.com/nullnull-day/224523515468",
+      "link": "https://blog.naver.com/nullnull-day/224523515468",
+      "publishedDate": "2026-12-20",
+      "publishedAtIso": "2026-12-19T22:19:19.000Z",
+      "activities": {
+        "travel": [
+          "2026-12-15"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224523040121": {
+      "guid": "https://blog.naver.com/nullnull-day/224523040121",
+      "link": "https://blog.naver.com/nullnull-day/224523040121",
+      "publishedDate": "2026-12-19",
+      "publishedAtIso": "2026-12-19T10:02:02.000Z",
+      "activities": {
+        "food": [
+          "2026-12-15"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224522493227": {
+      "guid": "https://blog.naver.com/nullnull-day/224522493227",
+      "link": "https://blog.naver.com/nullnull-day/224522493227",
+      "publishedDate": "2026-12-19",
+      "publishedAtIso": "2026-12-19T00:25:17.000Z",
+      "activities": {
+        "travel": [
+          "2026-12-14"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224522437452": {
+      "guid": "https://blog.naver.com/nullnull-day/224522437452",
+      "link": "https://blog.naver.com/nullnull-day/224522437452",
+      "publishedDate": "2026-12-19",
+      "publishedAtIso": "2026-12-18T23:08:12.000Z",
+      "activities": {
+        "food": [
+          "2026-12-14"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224520727440": {
+      "guid": "https://blog.naver.com/nullnull-day/224520727440",
+      "link": "https://blog.naver.com/nullnull-day/224520727440",
+      "publishedDate": "2026-12-17",
+      "publishedAtIso": "2026-12-17T11:59:03.000Z",
+      "activities": {},
+      "warnings": [
+        "[https://blog.naver.com/nullnull-day/224520727440] (food) No matching date label (방문일) found"
+      ]
+    },
+    "https://blog.naver.com/nullnull-day/224519330236": {
+      "guid": "https://blog.naver.com/nullnull-day/224519330236",
+      "link": "https://blog.naver.com/nullnull-day/224519330236",
+      "publishedDate": "2026-12-16",
+      "publishedAtIso": "2026-12-16T11:32:08.000Z",
+      "activities": {
+        "food": [
+          "2026-12-14"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224519290997": {
+      "guid": "https://blog.naver.com/nullnull-day/224519290997",
+      "link": "https://blog.naver.com/nullnull-day/224519290997",
+      "publishedDate": "2026-12-16",
+      "publishedAtIso": "2026-12-16T10:53:50.000Z",
+      "activities": {
+        "travel": [
+          "2026-12-13"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224519234851": {
+      "guid": "https://blog.naver.com/nullnull-day/224519234851",
+      "link": "https://blog.naver.com/nullnull-day/224519234851",
+      "publishedDate": "2026-12-16",
+      "publishedAtIso": "2026-12-16T09:59:21.000Z",
+      "activities": {
+        "food": [
+          "2026-12-13"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224517467486": {
+      "guid": "https://blog.naver.com/nullnull-day/224517467486",
+      "link": "https://blog.naver.com/nullnull-day/224517467486",
+      "publishedDate": "2026-12-15",
+      "publishedAtIso": "2026-12-15T10:23:44.000Z",
+      "activities": {
+        "food": [
+          "2026-12-13"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224517354985": {
+      "guid": "https://blog.naver.com/nullnull-day/224517354985",
+      "link": "https://blog.naver.com/nullnull-day/224517354985",
+      "publishedDate": "2026-12-15",
+      "publishedAtIso": "2026-12-15T08:56:59.000Z",
+      "activities": {
+        "food": [
+          "2026-12-10"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224510390950": {
+      "guid": "https://blog.naver.com/nullnull-day/224510390950",
+      "link": "https://blog.naver.com/nullnull-day/224510390950",
+      "publishedDate": "2026-12-09",
+      "publishedAtIso": "2026-12-09T12:58:55.000Z",
+      "activities": {
+        "shopping": [
+          "2026-12-09"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224507559123": {
+      "guid": "https://blog.naver.com/nullnull-day/224507559123",
+      "link": "https://blog.naver.com/nullnull-day/224507559123",
+      "publishedDate": "2026-12-07",
+      "publishedAtIso": "2026-12-07T09:54:26.000Z",
+      "activities": {
+        "food": [
+          "2026-12-06"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224506006613": {
+      "guid": "https://blog.naver.com/nullnull-day/224506006613",
+      "link": "https://blog.naver.com/nullnull-day/224506006613",
+      "publishedDate": "2026-12-06",
+      "publishedAtIso": "2026-12-06T05:15:30.000Z",
+      "activities": {}
+    },
+    "https://blog.naver.com/nullnull-day/224505986507": {
+      "guid": "https://blog.naver.com/nullnull-day/224505986507",
+      "link": "https://blog.naver.com/nullnull-day/224505986507",
+      "publishedDate": "2026-12-06",
+      "publishedAtIso": "2026-12-06T04:52:05.000Z",
+      "activities": {
+        "food": [
+          "2026-12-06"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224505015441": {
+      "guid": "https://blog.naver.com/nullnull-day/224505015441",
+      "link": "https://blog.naver.com/nullnull-day/224505015441",
+      "publishedDate": "2026-12-05",
+      "publishedAtIso": "2026-12-05T04:35:29.000Z",
+      "activities": {
+        "travel": [
+          "2026-10-03",
+          "2026-10-04"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224504991548": {
+      "guid": "https://blog.naver.com/nullnull-day/224504991548",
+      "link": "https://blog.naver.com/nullnull-day/224504991548",
+      "publishedDate": "2026-12-05",
+      "publishedAtIso": "2026-12-05T04:07:47.000Z",
+      "activities": {
+        "travel": [
+          "2026-05-02",
+          "2026-05-03"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224504984411": {
+      "guid": "https://blog.naver.com/nullnull-day/224504984411",
+      "link": "https://blog.naver.com/nullnull-day/224504984411",
+      "publishedDate": "2026-12-05",
+      "publishedAtIso": "2026-12-05T03:59:52.000Z",
+      "activities": {
+        "travel": [
+          "2026-05-01"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224504934932": {
+      "guid": "https://blog.naver.com/nullnull-day/224504934932",
+      "link": "https://blog.naver.com/nullnull-day/224504934932",
+      "publishedDate": "2026-12-05",
+      "publishedAtIso": "2026-12-05T03:00:45.000Z",
+      "activities": {
+        "travel": [
+          "2026-04-30"
+        ]
+      }
+    }
+  }
+}

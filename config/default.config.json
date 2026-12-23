@@ -1,0 +1,55 @@
+{
+  "blogId": "nullnull-day",
+  "blogUrl": "https://blog.naver.com/nullnull-day",
+  "title": "일상 수집 기록",
+  "timezone": "Asia/Seoul",
+  "locale": "ko-KR",
+  "period": {
+    "mode": "recent-weeks",
+    "weeks": 12
+  },
+  "outputWidth": 170,
+  "renderScale": 2,
+  "palette": {
+    "background": "#FFFDF9",
+    "border": "#E5E0D8",
+    "textPrimary": "#2F3430",
+    "textSecondary": "#7A7E78",
+    "empty": "#EEEBE5",
+    "unknownBorder": "#D6D1C8",
+    "published": "#A4C9AE"
+  },
+  "activityTypes": [
+    {
+      "id": "travel",
+      "label": "여행",
+      "categories": ["✈️ 어디든 가보자", "어디든 가보자"],
+      "dateLabels": ["여행일", "방문일"],
+      "color": "#A5CCE7",
+      "enabled": true,
+      "order": 1
+    },
+    {
+      "id": "food",
+      "label": "맛집",
+      "categories": ["먹는 일상"],
+      "dateLabels": ["방문일"],
+      "color": "#F2CB9D",
+      "enabled": true,
+      "order": 2
+    },
+    {
+      "id": "shopping",
+      "label": "소비",
+      "categories": ["소소한 소비"],
+      "dateLabels": ["구매일", "기록일"],
+      "color": "#8ABFBE",
+      "enabled": true,
+      "order": 3
+    }
+  ],
+  "publishedLabel": "발행",
+  "allowedLinkHosts": ["blog.naver.com", "m.blog.naver.com"],
+  "maxEmbedHtmlBytes": 2000,
+  "pagesBaseUrl": "https://eottabom.github.io/daily-grass"
+}
