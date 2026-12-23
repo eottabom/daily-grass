@@ -9,6 +9,9 @@
 ### 최근 12주 기본형 (170px)
 ![일상 수집 기록 12주 위젯](./docs/widget.png)
 
+### 1년(52주) 2단 가로형 (스크롤 없이 1년 전체)
+![일상 수집 기록 1년 2단 위젯](./docs/widget-2row.png)
+
 ### 1년(52주) 가로 스크롤형 (좌우로 넘겨보기)
 ![일상 수집 기록 52주 가로 위젯](./docs/widget-scroll.png)
 
@@ -51,17 +54,16 @@
 2. 실행이 끝나면 `https://본인GitHub아이디.github.io/daily-grass/`에서 내 블로그 잔디 미리보기와 퍼가기 코드를 바로 볼 수 있습니다.
 
 ### 5. 네이버 블로그에 위젯 등록하기
-네이버 블로그 **관리 > 꾸미기 설정 > 레이아웃 및 위젯 설정 > 위젯 직접등록**에서 원하는 코드를 붙여넣어 주세요. (`본인ID`와 `본인GitHub아이디`만 본인 주소로 바꾸면 됩니다.)
+네이버 블로그 **관리 > 꾸미기 설정 > 레이아웃 및 위젯 설정 > 위젯 직접등록**에서 원하는 위젯 코드를 복사해 붙여넣어 주세요.
 
-**1년(52주) 가로 스크롤형 (좌우로 월 넘겨보기)**
+- **날짜별 클릭 이동 + 마우스 툴팁 지원** (추천): `docs/embed.html`(최근 12주) 또는 `docs/embed-2row.html`(1년 2단 가로형) 파일의 코드를 그대로 복사해 넣으면 됩니다. 잔디 칸에 마우스를 올리면 `12/15 여행`처럼 툴팁이 뜨고, 클릭하면 해당 날짜의 블로그 글로 바로 이동합니다. 네이버 2,000바이트 제한에 맞춰 최근 날짜부터 자동으로 채워집니다.
+- **단순 이미지 링크 (1년 2단 가로형)**:
 ```html
-<div style="width:170px;overflow-x:auto;-webkit-overflow-scrolling:touch"><a href="https://blog.naver.com/본인ID" target="_blank" rel="noopener"><img src="https://본인GitHub아이디.github.io/daily-grass/widget-scroll.png" width="642" height="197" alt="일상 수집 기록 1년 가로 잔디 위젯" style="border:0;display:block;max-width:none"></a></div>
+<a href="https://blog.naver.com/본인ID" target="_blank" rel="noopener"><img src="https://본인GitHub아이디.github.io/daily-grass/widget-2row.png" width="170" height="221" alt="일상 수집 기록 1년 2단 잔디 위젯" style="border:0;display:block"></a>
 ```
-> 네이버 블로그 환경에 따라 가로 스크롤 스타일이 제한될 수 있어요. 좌우 이동이 안 될 때는 아래 **최근 12주 기본형**을 사용해 주세요.
-
-**최근 12주 기본형 (170px 고정)**
+- **단순 이미지 링크 (최근 12주 기본형)**:
 ```html
-<a href="https://blog.naver.com/본인ID" target="_blank" rel="noopener"><img src="https://본인GitHub아이디.github.io/daily-grass/widget.png" width="170" height="197" alt="일상 수집 기록 잔디 위젯" style="border:0;display:block"></a>
+<a href="https://blog.naver.com/본인ID" target="_blank" rel="noopener"><img src="https://본인GitHub아이디.github.io/daily-grass/widget.png" width="170" height="205" alt="일상 수집 기록 잔디 위젯" style="border:0;display:block"></a>
 ```
 
 ---
