@@ -130,8 +130,8 @@ export function generateAutoSlotRedirects(
       const y1 = gridTopY + d * (cellSize + gap);
       const x2 = x1 + cellSize;
       const y2 = y1 + cellSize;
-      const slotUrl = `${baseUrl}/d/${slotIdx}.html`;
-      const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(slotUrl)}" target="_blank">`;
+      const slotUrl = `${baseUrl}/d/${slotIdx}`;
+      const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(slotUrl)}">`;
       const areaBytes = Buffer.byteLength(areaTag, "utf-8");
       if (currentBytes + areaBytes > config.maxEmbedHtmlBytes) {
         break outer;
@@ -142,7 +142,7 @@ export function generateAutoSlotRedirects(
       const redirectHtml = `<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=${safeTarget}"><script>location.replace(${JSON.stringify(targetUrl)})</script>`;
 
       areas.push(areaTag);
-      slotFiles.push({ filename: `d/${slotIdx}.html`, html: redirectHtml, targetUrl });
+      slotFiles.push({ filename: `d/${slotIdx}/index.html`, html: redirectHtml, targetUrl });
       currentBytes += areaBytes;
       slotIdx++;
     }
