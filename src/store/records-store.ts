@@ -100,6 +100,7 @@ export function mergeRssItemsIntoStore(
     nextRecords[item.guid] = {
       guid: item.guid,
       link: item.link,
+      ...(item.title ? { title: item.title } : prev?.title ? { title: prev.title } : {}),
       publishedDate: pubYmd,
       publishedAtIso: pubIso,
       activities,

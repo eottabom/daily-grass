@@ -81,6 +81,7 @@ export function aggregateRecords(
       addSource(rec.publishedDate, "published", {
         guid: rec.guid,
         link: rec.link,
+        title: rec.title,
         publishedAtIso: rec.publishedAtIso,
         activityId: "published",
       });
@@ -95,6 +96,7 @@ export function aggregateRecords(
         addSource(date, actId, {
           guid: rec.guid,
           link: rec.link,
+          title: rec.title,
           publishedAtIso: rec.publishedAtIso,
           activityId: actId,
         });
@@ -175,6 +177,7 @@ export function aggregateRecords(
       primaryActivityId,
       primaryColor,
       primaryLink: validSource?.link ?? null,
+      primaryTitle: validSource?.title ?? null,
       isUnknown: false,
       isFuture: false,
     };

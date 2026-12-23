@@ -47,9 +47,11 @@ export function generateEmbedHtml(
     const y1 = Math.round(cell.y);
     const x2 = Math.round(cell.x + cell.width);
     const y2 = Math.round(cell.y + cell.height);
-    // Compact tooltip: "12/15 여행"
+    // Compact tooltip: "12/15 글제목..." (truncated to keep under 2,000 bytes)
     const shortDate = `${Number(cell.date.slice(5, 7))}/${Number(cell.date.slice(8, 10))}`;
-    const shortTitle = cell.label.replace(/^\d{4}-\d{2}-\d{2}\s*/, `${shortDate} `);
+    const rawBody = cell.label.replace(/^\d{4}-\d{2}-\d{2}\s*/, "").trim();
+    const compactBody = rawBody.length > 14 ? `${rawBody.slice(0, 14)}..` : rawBody;
+    const shortTitle = `${shortDate} ${compactBody}`;
     const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(cell.link!)}" target="_blank" title="${escapeAttr(shortTitle)}">`;
     const areaBytes = Buffer.byteLength(areaTag, "utf-8");
     if (currentBytes + areaBytes > config.maxEmbedHtmlBytes) {

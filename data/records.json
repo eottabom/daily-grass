@@ -1,12 +1,13 @@
 {
   "version": 1,
   "blogId": "nullnull-day",
-  "lastSuccessAt": "2026-12-23T22:42:43.461Z",
+  "lastSuccessAt": "2026-12-23T23:00:56.417Z",
   "earliestVerifiedDate": "2026-04-30",
   "records": {
     "https://blog.naver.com/nullnull-day/224523570689": {
       "guid": "https://blog.naver.com/nullnull-day/224523570689",
       "link": "https://blog.naver.com/nullnull-day/224523570689",
+      "title": "[용인 수지] 매드포갈릭 롯데몰 수지점, 신상 매장 솔직 방문 후기",
       "publishedDate": "2026-12-20",
       "publishedAtIso": "2026-12-19T23:57:24.000Z",
       "activities": {
@@ -18,6 +19,7 @@
     "https://blog.naver.com/nullnull-day/224523515468": {
       "guid": "https://blog.naver.com/nullnull-day/224523515468",
       "link": "https://blog.naver.com/nullnull-day/224523515468",
+      "title": "[부산 2박 3일] 3일차, 차이나타운과 신발원 외전, 이재모피자, 환공어묵",
       "publishedDate": "2026-12-20",
       "publishedAtIso": "2026-12-19T22:19:19.000Z",
       "activities": {
@@ -29,6 +31,7 @@
     "https://blog.naver.com/nullnull-day/224523040121": {
       "guid": "https://blog.naver.com/nullnull-day/224523040121",
       "link": "https://blog.naver.com/nullnull-day/224523040121",
+      "title": "[부산역] 이재모피자 부산역점, 입구 꿀팁과 치즈크러스트 후기",
       "publishedDate": "2026-12-19",
       "publishedAtIso": "2026-12-19T10:02:02.000Z",
       "activities": {
@@ -40,6 +43,7 @@
     "https://blog.naver.com/nullnull-day/224522493227": {
       "guid": "https://blog.naver.com/nullnull-day/224522493227",
       "link": "https://blog.naver.com/nullnull-day/224522493227",
+      "title": "[부산 2박 3일] 2일차, 해운대암소갈비부터 모모스커피, 톤쇼우, 광안리 밤바다까지",
       "publishedDate": "2026-12-19",
       "publishedAtIso": "2026-12-19T00:25:17.000Z",
       "activities": {
@@ -51,6 +55,7 @@
     "https://blog.naver.com/nullnull-day/224522437452": {
       "guid": "https://blog.naver.com/nullnull-day/224522437452",
       "link": "https://blog.naver.com/nullnull-day/224522437452",
+      "title": "[부산 광안리] 톤쇼우 광안점, 입에서 녹는 버크셔K 돈카츠",
       "publishedDate": "2026-12-19",
       "publishedAtIso": "2026-12-18T23:08:12.000Z",
       "activities": {
@@ -62,6 +67,7 @@
     "https://blog.naver.com/nullnull-day/224520727440": {
       "guid": "https://blog.naver.com/nullnull-day/224520727440",
       "link": "https://blog.naver.com/nullnull-day/224520727440",
+      "title": "[부산 온천장] 모모스커피 본점, 별다방보다 맛있는 시그니처 후기",
       "publishedDate": "2026-12-17",
       "publishedAtIso": "2026-12-17T11:59:03.000Z",
       "activities": {},
@@ -72,6 +78,7 @@
     "https://blog.naver.com/nullnull-day/224519330236": {
       "guid": "https://blog.naver.com/nullnull-day/224519330236",
       "link": "https://blog.naver.com/nullnull-day/224519330236",
+      "title": "[부산 해운대] 해운대암소갈비집, 생갈비 웨이팅 후기",
       "publishedDate": "2026-12-16",
       "publishedAtIso": "2026-12-16T11:32:08.000Z",
       "activities": {
@@ -83,6 +90,7 @@
     "https://blog.naver.com/nullnull-day/224519290997": {
       "guid": "https://blog.naver.com/nullnull-day/224519290997",
       "link": "https://blog.naver.com/nullnull-day/224519290997",
+      "title": "[부산 2박 3일] 1일차, L7 해운대와 해리단길 빛축제",
       "publishedDate": "2026-12-16",
       "publishedAtIso": "2026-12-16T10:53:50.000Z",
       "activities": {
@@ -94,6 +102,7 @@
     "https://blog.naver.com/nullnull-day/224519234851": {
       "guid": "https://blog.naver.com/nullnull-day/224519234851",
       "link": "https://blog.naver.com/nullnull-day/224519234851",
+      "title": "[부산 수영] 자갈치횟집, 고급회 모둠 솔직 후기",
       "publishedDate": "2026-12-16",
       "publishedAtIso": "2026-12-16T09:59:21.000Z",
       "activities": {
@@ -105,6 +114,7 @@
     "https://blog.naver.com/nullnull-day/224517467486": {
       "guid": "https://blog.naver.com/nullnull-day/224517467486",
       "link": "https://blog.naver.com/nullnull-day/224517467486",
+      "title": "[부산역] 안목 부산역점, 미슐렝 돼지국밥 후기",
       "publishedDate": "2026-12-15",
       "publishedAtIso": "2026-12-15T10:23:44.000Z",
       "activities": {
@@ -116,6 +126,7 @@
     "https://blog.naver.com/nullnull-day/224517354985": {
       "guid": "https://blog.naver.com/nullnull-day/224517354985",
       "link": "https://blog.naver.com/nullnull-day/224517354985",
+      "title": "[용인 수지] 우상화로구이 수지구청점, 콜키지 후기",
       "publishedDate": "2026-12-15",
       "publishedAtIso": "2026-12-15T08:56:59.000Z",
       "activities": {
@@ -127,6 +138,7 @@
     "https://blog.naver.com/nullnull-day/224510390950": {
       "guid": "https://blog.naver.com/nullnull-day/224510390950",
       "link": "https://blog.naver.com/nullnull-day/224510390950",
+      "title": "뉴발란스 1906R M1906RER, 반업 265 언박싱",
       "publishedDate": "2026-12-09",
       "publishedAtIso": "2026-12-09T12:58:55.000Z",
       "activities": {
@@ -138,6 +150,7 @@
     "https://blog.naver.com/nullnull-day/224507559123": {
       "guid": "https://blog.naver.com/nullnull-day/224507559123",
       "link": "https://blog.naver.com/nullnull-day/224507559123",
+      "title": "[용인 수지] 도깨비호떡 수지구청점, 메뉴 웨이팅",
       "publishedDate": "2026-12-07",
       "publishedAtIso": "2026-12-07T09:54:26.000Z",
       "activities": {
@@ -149,6 +162,7 @@
     "https://blog.naver.com/nullnull-day/224506006613": {
       "guid": "https://blog.naver.com/nullnull-day/224506006613",
       "link": "https://blog.naver.com/nullnull-day/224506006613",
+      "title": "2027 KBO FA 계약 현황, 구자욱 원태인 정리",
       "publishedDate": "2026-12-06",
       "publishedAtIso": "2026-12-06T05:15:30.000Z",
       "activities": {}
@@ -156,6 +170,7 @@
     "https://blog.naver.com/nullnull-day/224505986507": {
       "guid": "https://blog.naver.com/nullnull-day/224505986507",
       "link": "https://blog.naver.com/nullnull-day/224505986507",
+      "title": "[용인 고기동] 산으로 간 고등어 웨이팅, 메뉴",
       "publishedDate": "2026-12-06",
       "publishedAtIso": "2026-12-06T04:52:05.000Z",
       "activities": {
@@ -167,6 +182,7 @@
     "https://blog.naver.com/nullnull-day/224505015441": {
       "guid": "https://blog.naver.com/nullnull-day/224505015441",
       "link": "https://blog.naver.com/nullnull-day/224505015441",
+      "title": "[평창 1박2일] 발왕산 케이블카, 평창한우, 월정사",
       "publishedDate": "2026-12-05",
       "publishedAtIso": "2026-12-05T04:35:29.000Z",
       "activities": {
@@ -179,6 +195,7 @@
     "https://blog.naver.com/nullnull-day/224504991548": {
       "guid": "https://blog.naver.com/nullnull-day/224504991548",
       "link": "https://blog.naver.com/nullnull-day/224504991548",
+      "title": "[도쿄 3일차] 츠키지 카이겐, 이요시콜라, 사토요스케",
       "publishedDate": "2026-12-05",
       "publishedAtIso": "2026-12-05T04:07:47.000Z",
       "activities": {
@@ -191,6 +208,7 @@
     "https://blog.naver.com/nullnull-day/224504984411": {
       "guid": "https://blog.naver.com/nullnull-day/224504984411",
       "link": "https://blog.naver.com/nullnull-day/224504984411",
+      "title": "[도쿄 2일차] 신바시 긴자, 이치란, 사사모토, 이츠키",
       "publishedDate": "2026-12-05",
       "publishedAtIso": "2026-12-05T03:59:52.000Z",
       "activities": {
@@ -202,11 +220,24 @@
     "https://blog.naver.com/nullnull-day/224504934932": {
       "guid": "https://blog.naver.com/nullnull-day/224504934932",
       "link": "https://blog.naver.com/nullnull-day/224504934932",
+      "title": "[도쿄 1일차] 긴자 스시, 생맥주, 유라쿠초 몬자야끼",
       "publishedDate": "2026-12-05",
       "publishedAtIso": "2026-12-05T03:00:45.000Z",
       "activities": {
         "travel": [
           "2026-04-30"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224528826154": {
+      "guid": "https://blog.naver.com/nullnull-day/224528826154",
+      "link": "https://blog.naver.com/nullnull-day/224528826154",
+      "title": "[강남역] 오제제 강남점, 평일 점심 웨이팅과 등심돈카츠 솔직 후기",
+      "publishedDate": "2026-12-24",
+      "publishedAtIso": "2026-12-23T22:50:50.000Z",
+      "activities": {
+        "food": [
+          "2026-12-23"
         ]
       }
     }

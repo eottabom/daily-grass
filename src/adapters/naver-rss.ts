@@ -47,6 +47,7 @@ export function parseNaverRssXml(xml: string): RssItem[] {
     const obj = entry as Record<string, unknown>;
     const rawLink = extractText(obj.link);
     const rawGuid = extractText(obj.guid) || rawLink;
+    const title = extractText(obj.title).trim();
     const pubDate = extractText(obj.pubDate);
     const category = extractText(obj.category);
     const description = extractText(obj.description);
@@ -55,6 +56,7 @@ export function parseNaverRssXml(xml: string): RssItem[] {
     items.push({
       guid: normalizeNaverLink(rawGuid),
       link: normalizeNaverLink(rawLink || rawGuid),
+      ...(title ? { title } : {}),
       pubDate,
       category,
       description,

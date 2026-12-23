@@ -44,6 +44,7 @@ export interface WidgetConfig {
 export interface RssItem {
   guid: string;
   link: string;
+  title?: string;
   pubDate: string;
   category: string;
   description: string;
@@ -59,6 +60,7 @@ export interface ActivityExtraction {
 export interface StoredRecord {
   guid: string;
   link: string;
+  title?: string;
   publishedDate: string; // YYYY-MM-DD in configured timezone
   publishedAtIso: string;
   activities: Record<string, string[]>; // activityId -> YYYY-MM-DD[]
@@ -94,6 +96,7 @@ export interface OverridesFile {
 export interface DaySourceRef {
   guid: string;
   link: string;
+  title?: string;
   publishedAtIso: string;
   activityId: string;
 }
@@ -105,6 +108,7 @@ export interface DaySummary {
   primaryActivityId: string | null;
   primaryColor: string;
   primaryLink: string | null;
+  primaryTitle: string | null;
   isUnknown: boolean;
   isFuture: boolean;
 }
