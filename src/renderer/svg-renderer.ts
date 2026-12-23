@@ -81,13 +81,13 @@ export function renderWidgetSvg(
 
   // Title & total summary
   svgParts.push(
-    `<text x="${padX}" y="${titleY}" font-family="${fontStack}" font-size="11" font-weight="700" fill="${config.palette.textPrimary}">${escapeXml(config.title)}</text>`,
+    `<text x="${padX}" y="${titleY}" font-family="${fontStack}" font-size="12" font-weight="700" fill="${config.palette.textPrimary}">${escapeXml(config.title)}</text>`,
   );
   svgParts.push(
-    `<text x="${width - padX}" y="${titleY}" text-anchor="end" font-family="${fontStack}" font-size="9" font-weight="600" fill="${config.palette.textSecondary}">활동 ${data.totalActiveDays}일</text>`,
+    `<text x="${width - padX}" y="${titleY}" text-anchor="end" font-family="${fontStack}" font-size="10" font-weight="600" fill="${config.palette.textSecondary}">활동 ${data.totalActiveDays}일</text>`,
   );
   svgParts.push(
-    `<text x="${padX}" y="${subtitleY}" font-family="${fontStack}" font-size="8" fill="${config.palette.textSecondary}">최근 ${weeks}주 기준 · ${data.referenceDate}</text>`,
+    `<text x="${padX}" y="${subtitleY}" font-family="${fontStack}" font-size="9.5" fill="${config.palette.textSecondary}">최근 ${weeks}주 | ${data.referenceDate}</text>`,
   );
 
   // Month labels
@@ -98,7 +98,7 @@ export function renderWidgetSvg(
     if (m !== lastMonth) {
       const x = gridOffsetX + w * (cellSize + gap);
       svgParts.push(
-        `<text x="${x}" y="${monthLabelY}" font-family="${fontStack}" font-size="7.5" fill="${config.palette.textSecondary}">${m}월</text>`,
+        `<text x="${x}" y="${monthLabelY}" font-family="${fontStack}" font-size="9" fill="${config.palette.textSecondary}">${m}월</text>`,
       );
       lastMonth = m;
     }
@@ -166,7 +166,7 @@ export function renderWidgetSvg(
 
   // Footer note
   svgParts.push(
-    `<text x="${padX}" y="${footerY}" font-family="${fontStack}" font-size="7.5" fill="${config.palette.textSecondary}">발행 ${data.totalPublishedPosts}건 · 점선 미확인/예정</text>`,
+    `<text x="${padX}" y="${footerY}" font-family="${fontStack}" font-size="9" fill="${config.palette.textSecondary}">발행 ${data.totalPublishedPosts}건 | 점선 미확인/예정</text>`,
   );
 
   svgParts.push("</svg>");
