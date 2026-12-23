@@ -76,7 +76,12 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
     twoRowRendered.width,
     config.renderScale || 2,
   );
-  const twoRowEmbedHtml = `<a href="${config.blogUrl}" target="_blank" rel="noopener"><img src="${baseUrl}/widget-2row.png" width="${twoRowRendered.width}" height="${twoRowRendered.height}" alt="${config.title} 1년 2단 잔디 위젯" style="border:0;display:block"></a>`;
+  const twoRowEmbed = generateEmbedHtml(
+    twoRowRendered,
+    config,
+    `${baseUrl}/widget-2row.png`,
+    "dg2",
+  );
 
   writeAtomic(path.join(outDir, "widget.svg"), rendered.svg);
   writeAtomic(path.join(outDir, "widget.png"), pngBuffer);
@@ -87,7 +92,7 @@ function runRender(storePath: string, outDir: string, configPath?: string): void
   writeAtomic(path.join(outDir, "embed.html"), `${embed.imageMapHtml}\n`);
   writeAtomic(path.join(outDir, "embed-fallback.html"), `${embed.fallbackHtml}\n`);
   writeAtomic(path.join(outDir, "embed-scroll.html"), `${scrollEmbedHtml}\n`);
-  writeAtomic(path.join(outDir, "embed-2row.html"), `${twoRowEmbedHtml}\n`);
+  writeAtomic(path.join(outDir, "embed-2row.html"), `${twoRowEmbed.imageMapHtml}\n`);
 
   const previewHtml = `<!doctype html>
 <html lang="ko">

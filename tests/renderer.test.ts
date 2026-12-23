@@ -61,7 +61,8 @@ describe("renderer & embed-html", () => {
     const embed = generateEmbedHtml(rendered, extendedConfig);
     expect(embed.linkedCellCount).toBe(2); // 12/20 reading + 12/21 published
     expect(embed.withinLimit).toBe(true);
-    expect(embed.imageMapHtml).toContain('usemap="#daily-grass-map"');
+    expect(embed.imageMapHtml).toContain('usemap="#dg"');
+    expect(embed.imageMapHtml).toContain('title="12/20 독서"');
     expect(embed.fallbackHtml).toContain('width="170"');
   });
 });

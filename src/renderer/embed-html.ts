@@ -22,28 +22,44 @@ export function generateEmbedHtml(
   render: RenderResult,
   config: WidgetConfig,
   imageUrl?: string,
+  mapName = "dg",
 ): EmbedHtmlOutput {
   const baseUrl = config.pagesBaseUrl.replace(/\/+$/, "");
   const imgSrc = imageUrl ?? `${baseUrl}/widget.png`;
-  const alt = escapeAttr(`${config.title} 잔디 위젯`);
-  const mapName = "daily-grass-map";
+  const alt = escapeAttr(`${config.title}`);
+
+  const prefix =
+    `<img src="${escapeAttr(imgSrc)}" width="${render.width}" height="${render.height}" usemap="#${mapName}" alt="${alt}" style="border:0;display:block">` +
+    `<map name="${mapName}">`;
+  const suffix = `</map>`;
+  const baseBytes = Buffer.byteLength(prefix + suffix, "utf-8");
+
+  // Prioritize most recent dates first so code stays within maxEmbedHtmlBytes
+  const sortedCells = [...render.cells]
+    .filter((c) => isAllowedHttpsLink(c.link, config.allowedLinkHosts))
+    .sort((a, b) => b.date.localeCompare(a.date));
 
   const areas: string[] = [];
-  for (const cell of render.cells) {
-    if (!isAllowedHttpsLink(cell.link, config.allowedLinkHosts)) continue;
+  let currentBytes = baseBytes;
+
+  for (const cell of sortedCells) {
     const x1 = Math.round(cell.x);
     const y1 = Math.round(cell.y);
     const x2 = Math.round(cell.x + cell.width);
     const y2 = Math.round(cell.y + cell.height);
-    areas.push(
-      `<area shape="rect" coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(cell.link!)}" target="_blank" rel="noopener" alt="${escapeAttr(cell.label)}">`,
-    );
+    // Compact tooltip: "12/15 여행"
+    const shortDate = `${Number(cell.date.slice(5, 7))}/${Number(cell.date.slice(8, 10))}`;
+    const shortTitle = cell.label.replace(/^\d{4}-\d{2}-\d{2}\s*/, `${shortDate} `);
+    const areaTag = `<area coords="${x1},${y1},${x2},${y2}" href="${escapeAttr(cell.link!)}" target="_blank" title="${escapeAttr(shortTitle)}">`;
+    const areaBytes = Buffer.byteLength(areaTag, "utf-8");
+    if (currentBytes + areaBytes > config.maxEmbedHtmlBytes) {
+      break;
+    }
+    areas.push(areaTag);
+    currentBytes += areaBytes;
   }
 
-  const imageMapHtml =
-    `<img src="${escapeAttr(imgSrc)}" width="${render.width}" height="${render.height}" usemap="#${mapName}" alt="${alt}" style="border:0;display:block">` +
-    `<map name="${mapName}">${areas.join("")}</map>`;
-
+  const imageMapHtml = `${prefix}${areas.join("")}${suffix}`;
   const fallbackHtml = `<a href="${escapeAttr(config.blogUrl)}" target="_blank" rel="noopener"><img src="${escapeAttr(imgSrc)}" width="${render.width}" height="${render.height}" alt="${alt}" style="border:0;display:block"></a>`;
 
   const imageMapBytes = Buffer.byteLength(imageMapHtml, "utf-8");
