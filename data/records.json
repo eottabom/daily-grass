@@ -1,7 +1,7 @@
 {
   "version": 1,
   "blogId": "nullnull-day",
-  "lastSuccessAt": "2026-12-23T23:00:56.417Z",
+  "lastSuccessAt": "2026-12-24T20:39:54.872Z",
   "earliestVerifiedDate": "2026-04-30",
   "records": {
     "https://blog.naver.com/nullnull-day/224523570689": {
@@ -235,6 +235,18 @@
       "title": "[강남역] 오제제 강남점, 평일 점심 웨이팅과 등심돈카츠 솔직 후기",
       "publishedDate": "2026-12-24",
       "publishedAtIso": "2026-12-23T22:50:50.000Z",
+      "activities": {
+        "food": [
+          "2026-12-23"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224528911941": {
+      "guid": "https://blog.naver.com/nullnull-day/224528911941",
+      "link": "https://blog.naver.com/nullnull-day/224528911941",
+      "title": "[성남 판교] 돈블랑 판교점, 아랫고기 삼겹살과 소구리 연말 모임",
+      "publishedDate": "2026-12-24",
+      "publishedAtIso": "2026-12-24T00:27:40.000Z",
       "activities": {
         "food": [
           "2026-12-23"
