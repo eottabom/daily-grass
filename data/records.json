@@ -1,7 +1,7 @@
 {
   "version": 1,
   "blogId": "nullnull-day",
-  "lastSuccessAt": "2026-12-24T20:39:54.872Z",
+  "lastSuccessAt": "2026-12-25T20:34:31.758Z",
   "earliestVerifiedDate": "2026-04-30",
   "records": {
     "https://blog.naver.com/nullnull-day/224523570689": {
@@ -250,6 +250,18 @@
       "activities": {
         "food": [
           "2026-12-23"
+        ]
+      }
+    },
+    "https://blog.naver.com/nullnull-day/224530242615": {
+      "guid": "https://blog.naver.com/nullnull-day/224530242615",
+      "link": "https://blog.naver.com/nullnull-day/224530242615",
+      "title": "[서울 합정] 오스테리아샘킴, 자만추 성공! 시금치 라비올리, 트러플 생면 파스타, 앤초비 오일 파스타, 멜란자네",
+      "publishedDate": "2026-12-25",
+      "publishedAtIso": "2026-12-25T02:03:09.000Z",
+      "activities": {
+        "food": [
+          "2026-12-11"
         ]
       }
     }
