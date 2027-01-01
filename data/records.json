@@ -1,7 +1,7 @@
 {
   "version": 1,
   "blogId": "nullnull-day",
-  "lastSuccessAt": "2026-12-31T21:25:11.543Z",
+  "lastSuccessAt": "2027-01-01T21:43:06.576Z",
   "earliestVerifiedDate": "2026-04-30",
   "records": {
     "https://blog.naver.com/nullnull-day/224523570689": {
@@ -9,7 +9,7 @@
       "link": "https://blog.naver.com/nullnull-day/224523570689",
       "title": "[용인 수지] 매드포갈릭 롯데몰 수지점, 신상 매장 솔직 방문 후기",
       "publishedDate": "2026-12-20",
-      "publishedAtIso": "2026-12-19T23:57:24.000Z",
+      "publishedAtIso": "2026-12-19T23:57:23.000Z",
       "activities": {
         "food": [
           "2026-12-19"
@@ -21,7 +21,7 @@
       "link": "https://blog.naver.com/nullnull-day/224523515468",
       "title": "[부산 2박 3일] 3일차, 차이나타운과 신발원 외전, 이재모피자, 환공어묵",
       "publishedDate": "2026-12-20",
-      "publishedAtIso": "2026-12-19T22:19:19.000Z",
+      "publishedAtIso": "2026-12-19T22:19:18.000Z",
       "activities": {
         "travel": [
           "2026-12-15"
@@ -69,11 +69,8 @@
       "link": "https://blog.naver.com/nullnull-day/224520727440",
       "title": "[부산 온천장] 모모스커피 본점, 별다방보다 맛있는 시그니처 후기",
       "publishedDate": "2026-12-17",
-      "publishedAtIso": "2026-12-17T11:59:03.000Z",
-      "activities": {},
-      "warnings": [
-        "[https://blog.naver.com/nullnull-day/224520727440] (food) No matching date label (방문일) found"
-      ]
+      "publishedAtIso": "2026-12-17T11:59:02.000Z",
+      "activities": {}
     },
     "https://blog.naver.com/nullnull-day/224519330236": {
       "guid": "https://blog.naver.com/nullnull-day/224519330236",
@@ -92,7 +89,7 @@
       "link": "https://blog.naver.com/nullnull-day/224519290997",
       "title": "[부산 2박 3일] 1일차, L7 해운대와 해리단길 빛축제",
       "publishedDate": "2026-12-16",
-      "publishedAtIso": "2026-12-16T10:53:50.000Z",
+      "publishedAtIso": "2026-12-16T10:53:49.000Z",
       "activities": {
         "travel": [
           "2026-12-13"
@@ -104,7 +101,7 @@
       "link": "https://blog.naver.com/nullnull-day/224519234851",
       "title": "[부산 수영] 자갈치횟집, 고급회 모둠 솔직 후기",
       "publishedDate": "2026-12-16",
-      "publishedAtIso": "2026-12-16T09:59:21.000Z",
+      "publishedAtIso": "2026-12-16T09:59:20.000Z",
       "activities": {
         "food": [
           "2026-12-13"
@@ -116,7 +113,7 @@
       "link": "https://blog.naver.com/nullnull-day/224517467486",
       "title": "[부산역] 안목 부산역점, 미슐렝 돼지국밥 후기",
       "publishedDate": "2026-12-15",
-      "publishedAtIso": "2026-12-15T10:23:44.000Z",
+      "publishedAtIso": "2026-12-15T10:23:43.000Z",
       "activities": {
         "food": [
           "2026-12-13"
@@ -128,7 +125,7 @@
       "link": "https://blog.naver.com/nullnull-day/224517354985",
       "title": "[용인 수지] 우상화로구이 수지구청점, 콜키지 후기",
       "publishedDate": "2026-12-15",
-      "publishedAtIso": "2026-12-15T08:56:59.000Z",
+      "publishedAtIso": "2026-12-15T08:56:58.000Z",
       "activities": {
         "food": [
           "2026-12-10"
@@ -140,7 +137,7 @@
       "link": "https://blog.naver.com/nullnull-day/224510390950",
       "title": "뉴발란스 1906R M1906RER, 반업 265 언박싱",
       "publishedDate": "2026-12-09",
-      "publishedAtIso": "2026-12-09T12:58:55.000Z",
+      "publishedAtIso": "2026-12-09T12:58:54.000Z",
       "activities": {
         "shopping": [
           "2026-12-09"
@@ -234,7 +231,7 @@
       "link": "https://blog.naver.com/nullnull-day/224528826154",
       "title": "[강남역] 오제제 강남점, 평일 점심 웨이팅과 등심돈카츠 솔직 후기",
       "publishedDate": "2026-12-24",
-      "publishedAtIso": "2026-12-23T22:50:50.000Z",
+      "publishedAtIso": "2026-12-23T22:50:49.000Z",
       "activities": {
         "food": [
           "2026-12-23"
@@ -246,7 +243,7 @@
       "link": "https://blog.naver.com/nullnull-day/224528911941",
       "title": "[성남 판교] 돈블랑 판교점, 아랫고기 삼겹살과 소구리 연말 모임",
       "publishedDate": "2026-12-24",
-      "publishedAtIso": "2026-12-24T00:27:40.000Z",
+      "publishedAtIso": "2026-12-24T00:27:39.000Z",
       "activities": {
         "food": [
           "2026-12-23"
@@ -258,12 +255,28 @@
       "link": "https://blog.naver.com/nullnull-day/224530242615",
       "title": "[서울 합정] 오스테리아샘킴, 자만추 성공! 시금치 라비올리, 트러플 생면 파스타, 앤초비 오일 파스타, 멜란자네",
       "publishedDate": "2026-12-25",
-      "publishedAtIso": "2026-12-25T02:03:09.000Z",
+      "publishedAtIso": "2026-12-25T02:03:08.000Z",
       "activities": {
         "food": [
           "2026-12-11"
         ]
       }
+    },
+    "https://blog.naver.com/nullnull-day/224539347848": {
+      "guid": "https://blog.naver.com/nullnull-day/224539347848",
+      "link": "https://blog.naver.com/nullnull-day/224539347848",
+      "title": "[강원 양양] 휴휴암, 지혜관세음보살과 바다 절경에서 좋은 기운 얻기",
+      "publishedDate": "2027-01-01",
+      "publishedAtIso": "2027-01-01T05:38:09.000Z",
+      "activities": {}
+    },
+    "https://blog.naver.com/nullnull-day/224539080718": {
+      "guid": "https://blog.naver.com/nullnull-day/224539080718",
+      "link": "https://blog.naver.com/nullnull-day/224539080718",
+      "title": "[강원 양양] 송이골, 2026 블루리본 녹진한 송이전골 한상차림",
+      "publishedDate": "2027-01-01",
+      "publishedAtIso": "2027-01-01T01:15:02.000Z",
+      "activities": {}
     }
   }
 }
